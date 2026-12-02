@@ -1,3 +1,4 @@
 <Solution>
+  <Project Path="RecipeBook.Tests/RecipeBook.Tests.csproj" Id="0b95e592-04c7-46f3-97b4-78230ffc7137" />
   <Project Path="RecipeBook/RecipeBook.csproj" />
 </Solution>
