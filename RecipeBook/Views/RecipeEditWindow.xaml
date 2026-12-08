@@ -27,8 +27,6 @@
                 </StackPanel>
 
                 <TextBlock Text="Сложность" />
-
-
                 <ComboBox ItemsSource="{Binding Difficulties}"
                           SelectedItem="{Binding SelectedDifficulty}" Width="220"
                           HorizontalAlignment="Left" Margin="0,4,0,12" >
@@ -62,9 +60,14 @@
                         <DataTemplate>
                             <StackPanel Orientation="Horizontal" Margin="0,2">
                                 <ComboBox ItemsSource="{Binding DataContext.Ingredients,
-                                          RelativeSource={RelativeSource AncestorType=Window}}"
-                                          DisplayMemberPath="IngredientName"
-                                          SelectedItem="{Binding SelectedIngredient}" Width="240" />
+                                            RelativeSource={RelativeSource AncestorType=Window}}"
+                                            SelectedItem="{Binding SelectedIngredient}" Width="240">
+                                    <ComboBox.ItemTemplate>
+                                        <DataTemplate>
+                                            <TextBlock Text="{Binding IngredientName}" />
+                                        </DataTemplate>
+                                    </ComboBox.ItemTemplate>
+                                </ComboBox>
                                 <TextBox Text="{Binding Amount, UpdateSourceTrigger=PropertyChanged}"
                                          Width="80" Margin="8,0,0,0" ToolTip="Количество, например 300"/>
                                 <TextBox Text="{Binding Unit, UpdateSourceTrigger=PropertyChanged}"

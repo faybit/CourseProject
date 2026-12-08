@@ -1,4 +1,5 @@
 ﻿using Microsoft.EntityFrameworkCore;
+using Microsoft.EntityFrameworkCore.Sqlite;
 using RecipeBook.Models;
 using System.IO;
 
@@ -20,19 +21,19 @@ public class AppDbContext : DbContext
 
     protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)
     {
-        var file = Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "db-server.txt");
-        if (!File.Exists(file))
+        if (optionsBuilder.IsConfigured) return;
+        string dir = AppDomain.CurrentDomain.BaseDirectory;
+
+        string f = Path.Combine(dir, "db-server.txt");
+        if (File.Exists(f))
         {
-            optionsBuilder.UseSqlServer(
-                @"Server=(localdb)\MSSQLLocalDB;Database=RecipeBookDb;Trusted_Connection=True;TrustServerCertificate=True;");
-            return;
+            string cs = File.ReadAllText(f).Trim();
+            if (cs.Length > 0) { optionsBuilder.UseSqlServer(cs); return; }
         }
 
-        var content = File.ReadAllText(file).Trim();
-        var connection = content.Contains('=')
-            ? content
-            : $"Server={content};Database=RecipeBookDb;Trusted_Connection=True;TrustServerCertificate=True;";
-        optionsBuilder.UseSqlServer(connection);
+        string data = Path.Combine(dir, "Data");
+        Directory.CreateDirectory(data);
+        optionsBuilder.UseSqlite("Data Source=" + Path.Combine(data, "recipebook.db"));
     }
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
